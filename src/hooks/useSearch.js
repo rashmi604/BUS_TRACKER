@@ -1,31 +1,44 @@
-import { useState, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 
-export const useSearch = (items, searchKey = 'name') => {
+const getFieldValue = (item, key) => {
+  if (typeof key === 'function') return key(item);
+  if (typeof key === 'string' && key.includes('.')) {
+    return key.split('.').reduce((acc, part) => (acc == null ? undefined : acc[part]), item);
+  }
+  return item?.[key];
+};
+
+export const useSearch = (items = [], searchKey = 'name') => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchType, setSearchType] = useState('name');
+  const [searchType, setSearchType] = useState(searchKey);
 
-  const filteredItems = useCallback(() => {
-    if (!searchQuery.trim()) return items;
+  const filteredItems = useMemo(() => {
+    const normalized = searchQuery.trim().toLowerCase();
+    if (!normalized) return items;
 
-    return items.filter((item) => {
-      const value = item[searchType] || '';
-      return value.toString().toLowerCase().includes(searchQuery.toLowerCase());
-    });
+    const keys = Array.isArray(searchType) ? searchType : [searchType];
+    return items.filter((item) =>
+      keys.some((key) => {
+        const value = getFieldValue(item, key);
+        if (value == null) return false;
+        return String(value).toLowerCase().includes(normalized);
+      })
+    );
   }, [items, searchQuery, searchType]);
 
-  const handleSearch = (query, type) => {
-    setSearchQuery(query);
-    if (type) setSearchType(type);
-  };
+  const handleSearch = useCallback((query, type) => {
+    setSearchQuery(typeof query === 'string' ? query : '');
+    if (type !== undefined) setSearchType(type);
+  }, []);
 
-  const clearSearch = () => {
+  const clearSearch = useCallback(() => {
     setSearchQuery('');
-  };
+  }, []);
 
   return {
     searchQuery,
     searchType,
-    filteredItems: filteredItems(),
+    filteredItems,
     handleSearch,
     clearSearch,
     setSearchType,
