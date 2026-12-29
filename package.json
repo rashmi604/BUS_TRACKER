@@ -1,14 +1,24 @@
 {
-  "name":"buskr-smart-bus-tracker",
-  "version":"2.0.0",
-  "private":true,
-  "type":"module",
-  "scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},
-  "dependencies":{
-    "leaflet":"^1.9.4",
-    "react":"^18.3.1",
-    "react-dom":"^18.3.1",
-    "react-leaflet":"^4.2.1"
+  "name": "buskr-smart-bus-tracker",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time smart public bus tracking dashboard built with React, Vite, and Leaflet",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "build:check": "vite build"
   },
-  "devDependencies":{"@vitejs/plugin-react":"^4.3.1","vite":"^5.4.8"}
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
 }
