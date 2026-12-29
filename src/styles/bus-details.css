@@ -1,57 +1,112 @@
 .bus-details {
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 1rem;
+  padding: 20px 22px;
 }
 
 .bus-details h3 {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  color: #333;
-  font-size: 1.25rem;
+  margin: 12px 0 4px;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.bus-route-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.bus-data {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  gap: 8px;
+}
+
+.bus-data b,
+.bus-data small {
+  display: block;
+}
+
+.bus-data b {
+  font: 700 18px 'Space Grotesk', sans-serif;
+  color: var(--ink);
+}
+
+.bus-data small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.occupancy-meter {
+  margin-bottom: 14px;
+}
+
+.occupancy-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.occupancy-head strong {
+  color: var(--ink);
+}
+
+.occupancy-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.occupancy-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.occupancy-fill.low {
+  background: var(--green);
+}
+
+.occupancy-fill.mid {
+  background: var(--orange);
+}
+
+.occupancy-fill.high {
+  background: var(--red);
 }
 
 .details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .detail-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 2px;
 }
 
 .detail-item label {
-  font-weight: 600;
-  color: #666;
-  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 10px;
   text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
 
 .detail-item span {
-  color: #333;
-  font-size: 1rem;
-}
-
-.status {
-  padding: 0.25rem 0.75rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
+  color: var(--ink);
+  font-size: 12px;
   font-weight: 600;
-  display: inline-block;
-  width: fit-content;
 }
 
-.status.active {
-  background: #d4edda;
-  color: #155724;
-}
-
-.status.inactive {
-  background: #f8d7da;
-  color: #721c24;
+.fav-toggle.saved {
+  color: var(--orange-ink);
 }
